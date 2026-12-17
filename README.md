@@ -15,6 +15,40 @@ Since October 2026 the repository lives in the [Sonar-l10n-FR](https://github.co
 
 Releases can be [downloaded here](https://github.com/Sonar-l10n-FR/sonar-l10n-fr/releases), each with its release notes and the SHA-256 of the jar. Until the Marketplace points to this repository, its Update Center (Administration > Marketplace) still offers 10.0.0.
 
+## Installation
+
+The pack is a regular SonarQube plugin, the Marketplace does not offer the current version yet.
+
+1. Pick the release that matches your SonarQube version (the plugin is tied to the SonarQube API, a mismatch can make the server refuse it or leave part of the UI in English):
+
+   | SonarQube Community Build | Plugin |
+   |---|---|
+   | 26.11 and later | [26.11.0](https://github.com/Sonar-l10n-FR/sonar-l10n-fr/releases/tag/26.11.0) |
+   | 26.10 | [26.10.0](https://github.com/Sonar-l10n-FR/sonar-l10n-fr/releases/tag/26.10.0) |
+
+2. Download the jar and check it against the `.sha256` file published with the release:
+
+   ```sh
+   sha256sum -c sonar-l10n-fr-plugin-26.11.0.jar.sha256
+   ```
+
+3. Copy the jar into `extensions/plugins/` of your SonarQube installation (create the folder if needed), then restart SonarQube. The file must be readable by the user running SonarQube.
+
+   With the official Docker image, `extensions/` must be a volume, otherwise the jar is lost when the container is recreated:
+
+   ```yaml
+   volumes:
+     - ./data/sonarqube/extensions:/opt/sonarqube/extensions
+   ```
+
+   The image runs as uid 1000, so the `plugins/` folder and the jar should be owned by or readable by that user. Then recreate the container (`docker compose up -d`).
+
+4. Check the server log for a line like `Deploy French Pack / 26.11.0`.
+
+Each user then picks the language in **My Account > Language**. The server itself stays in English until they do.
+
+To remove the pack, delete the jar from `extensions/plugins/` and restart.
+
 ## Contributing
 
 ### Have questions or feedback?
